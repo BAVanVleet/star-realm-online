@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✦ STAR REALM ONLINE ✦</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Orbitron:wght@400;600;700;900&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────
+   DESIGN TOKENS
+───────────────────────────────────── */
+:root{
+  --void:#030008;
+  --deep:#08001c;
+  --panel:#0c0020;
+  --card:#110028;
+  --lift:#160032;
+  --border:rgba(139,92,246,.2);
+  --border-hi:rgba(168,85,247,.55);
+  --purple:#8b5cf6;
+  --violet:#6d28d9;
+  --lavender:#c4b5fd;
+  --pink:#f472b6;
+  --rose:#fb7185;
+  --gold:#f59e0b;
+  --amber:#fbbf24;
+  --teal:#2dd4bf;
+  --green:#4ade80;
+  --blue:#60a5fa;
+  --orange:#fb923c;
+  --white:#f0eaff;
+  --muted:rgba(196,181,253,.4);
+  --font-ui:'Orbitron',monospace;
+  --font-body:'Nunito',sans-serif;
+  --font-title:'Cinzel',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--void);color:var(--white);font-family:var(--font-body);}
+
+/* ─── AMBIENT ─── */
+.amb{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 90% 50% at 15% 0%,rgba(109,40,217,.14) 0%,transparent 55%),
+             radial-gradient(ellipse 60% 40% at 85% 90%,rgba(244,114,182,.09) 0%,transparent 55%),
+             radial-gradient(ellipse 50% 60% at 50% 50%,rgba(6,0,28,.8) 0%,transparent 70%);
+}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E");
+  background-size:200px;}
+#starsC{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.st{position:absolute;border-radius:50%;background:#fff;animation:twk var(--d,3s) ease-in-out infinite;}
+@keyframes twk{0%,100%{opacity:.08;transform:scale(.8)}50%{opacity:.8;transform:scale(1.3)}}
+
+/* ─── SCREENS ─── */
+.scr{display:none;position:fixed;inset:0;z-index:10;overflow:hidden;flex-direction:column;}
+.scr.on{display:flex;}
+
+/* ═══════════════════════════════════
+   TITLE SCREEN
+═══════════════════════════════════ */
+#S_title{align-items:center;justify-content:center;text-align:center;}
+.t-logo{font-family:var(--font-title);font-size:clamp(2.4rem,6vw,5.5rem);font-weight:700;
+  letter-spacing:.12em;line-height:.9;
+  background:linear-gradient(155deg,#fff 0%,#c4b5fd 25%,#f472b6 55%,#f59e0b 85%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 60px rgba(192,132,252,.35));
+  animation:logoGlow 4s ease-in-out infinite alternate;}
+@keyframes logoGlow{from{filter:drop-shadow(0 0 30px rgba(139,92,246,.3))}to{filter:drop-shadow(0 0 80px rgba(244,114,182,.5))}}
+.t-online{font-family:var(--font-ui);font-size:.6rem;letter-spacing:.5em;color:var(--purple);margin-top:6px;text-transform:uppercase;opacity:.7;}
+.t-tagline{font-size:.88rem;color:var(--muted);letter-spacing:.05em;margin:18px 0 32px;line-height:1.7;}
+.t-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn{font-family:var(--font-ui);font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  padding:14px 30px;border:1px solid;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;}
+.btn::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .25s;}
+.btn:hover::before{opacity:1;}
+.btn:hover{transform:translateY(-2px);}
+.btn-pri{background:rgba(139,92,246,.15);border-color:rgba(139,92,246,.5);color:var(--lavender);}
+.btn-pri::before{background:rgba(139,92,246,.25);}
+.btn-pri:hover{box-shadow:0 0 30px rgba(139,92,246,.35);color:white;}
+.btn-sec{background:rgba(244,114,182,.08);border-color:rgba(244,114,182,.35);color:var(--pink);}
+.btn-sec::before{background:rgba(244,114,182,.15);}
+.btn-sec:hover{box-shadow:0 0 24px rgba(244,114,182,.3);}
+.btn-sm{padding:9px 18px;font-size:.52rem;}
+.btn-gold{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.4);color:var(--amber);}
+.btn-gold:hover{box-shadow:0 0 24px rgba(245,158,11,.3);}
+.btn-teal{background:rgba(45,212,191,.1);border-color:rgba(45,212,191,.4);color:var(--teal);}
+.t-players{margin-top:28px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:32px;}
+.t-pip{display:flex;align-items:center;gap:6px;padding:5px 12px;background:rgba(139,92,246,.08);border:1px solid var(--border);font-size:.68rem;font-weight:700;color:var(--muted);}
+.pip-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);flex-shrink:0;animation:pip 2s ease-in-out infinite;}
+@keyframes pip{0%,100%{opacity:.5}50%{opacity:1}}
+.t-version{position:absolute;bottom:16px;font-family:var(--font-ui);font-size:.45rem;letter-spacing:.2em;color:rgba(139,92,246,.25);text-transform:uppercase;}
+
+/* ═══════════════════════════════════
+   CHARACTER CREATION
+═══════════════════════════════════ */
+#S_create{align-items:center;justify-content:center;overflow-y:auto;padding:30px 20px;}
+.cc-wrap{width:100%;max-width:560px;}
+.cc-panel{background:rgba(11,0,24,.95);border:1px solid var(--border);padding:36px;position:relative;margin-bottom:12px;}
+.cc-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--purple),var(--pink),transparent);}
+.cc-eyebrow{font-family:var(--font-ui);font-size:.52rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--purple);margin-bottom:6px;opacity:.7;}
+.cc-title{font-family:var(--font-title);font-size:1.5rem;font-weight:700;letter-spacing:.08em;margin-bottom:20px;}
+.fl{display:block;font-family:var(--font-ui);font-size:.52rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;}
+.fi{width:100%;background:rgba(139,92,246,.05);border:0;border-bottom:1px solid rgba(139,92,246,.4);
+  color:var(--white);padding:11px 0;font-family:var(--font-title);font-size:.95rem;font-weight:600;
+  letter-spacing:.04em;outline:none;transition:border-color .2s;}
+.fi:focus{border-bottom-color:var(--pink);}
+.fi::placeholder{color:rgba(139,92,246,.3);font-family:var(--font-body);font-size:.82rem;letter-spacing:0;}
+.avatar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px;}
+.av-card{background:rgba(139,92,246,.05);border:1px solid var(--border);padding:14px 8px;
+  text-align:center;cursor:pointer;transition:all .2s;}
+.av-card:hover,.av-card.picked{background:rgba(139,92,246,.12);border-color:rgba(244,114,182,.5);}
+.av-card.picked::after{content:'✦';display:block;font-size:.6rem;color:var(--pink);margin-top:3px;}
+.av-em{font-size:1.8rem;display:block;margin-bottom:5px;}
+.av-nm{font-family:var(--font-ui);font-size:.48rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--lavender);}
+.color-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+.color-dot{width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all .2s;flex-shrink:0;}
+.color-dot:hover,.color-dot.picked{border-color:white;transform:scale(1.2);box-shadow:0 0 12px currentColor;}
+
+/* ═══════════════════════════════════
+   MAIN GAME LAYOUT
+═══════════════════════════════════ */
+#S_game{flex-direction:column;}
+.topbar{display:flex;align-items:center;gap:0;padding:0 0 0 20px;background:rgba(3,0,8,.95);
+  border-bottom:1px solid var(--border);height:48px;flex-shrink:0;backdrop-filter:blur(20px);z-index:50;}
+.tb-logo{font-family:var(--font-title);font-size:.75rem;letter-spacing:.25em;color:var(--purple);opacity:.8;white-space:nowrap;margin-right:auto;}
+.tb-zone{font-family:var(--font-ui);font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--amber);padding:0 20px;border-left:1px solid var(--border);height:100%;display:flex;align-items:center;}
+.tb-nav{display:flex;height:100%;}
+.tnav{background:none;border:none;border-left:1px solid var(--border);padding:0 16px;
+  font-family:var(--font-ui);font-size:.5rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);cursor:pointer;transition:all .2s;white-space:nowrap;}
+.tnav.on,.tnav:hover{color:var(--white);background:rgba(139,92,246,.1);}
+.tnav.on{color:var(--pink);}
+.tb-player{display:flex;align-items:center;gap:8px;padding:0 18px;border-left:1px solid var(--border);height:100%;}
+.tb-avatar{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;}
+.tb-pname{font-family:var(--font-ui);font-size:.5rem;font-weight:700;letter-spacing:.08em;color:var(--lavender);}
+.xp-bar{height:2px;background:rgba(139,92,246,.1);flex-shrink:0;}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--violet),var(--pink));transition:width .7s cubic-bezier(.34,1.56,.64,1);box-shadow:0 0 8px rgba(244,114,182,.5);}
+
+.game-body{flex:1;overflow:hidden;display:flex;}
+
+/* ═══════════════════════════════════
+   WORLD MAP VIEW
+═══════════════════════════════════ */
+#V_world{flex:1;position:relative;overflow:hidden;display:none;}
+#V_world.on{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:28px 20px 20px;}
+.world-title{font-family:var(--font-title);font-size:1.1rem;letter-spacing:.15em;color:var(--lavender);text-align:center;margin-bottom:6px;}
+.world-sub{font-family:var(--font-ui);font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:24px;}
+
+/* Isometric world grid */
+.world-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;max-width:860px;
+}
+.zone-card{
+  background:rgba(11,0,24,.9);border:1px solid var(--border);
+  padding:22px 18px 18px;cursor:pointer;position:relative;overflow:hidden;
+  transition:all .28s;
+}
+.zone-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;transition:background .28s;}
+.zone-card:hover{transform:translateY(-4px);border-color:var(--border-hi);}
+.zone-card:hover::before{background:linear-gradient(90deg,var(--zone-a),var(--zone-b));}
+.zone-card.locked{opacity:.45;cursor:default;}
+.zone-card.locked:hover{transform:none;border-color:var(--border);}
+.zone-bg{position:absolute;inset:0;opacity:.06;font-size:5rem;display:flex;align-items:center;justify-content:center;pointer-events:none;filter:blur(2px);}
+.zone-badge{position:absolute;top:10px;right:10px;font-family:var(--font-ui);font-size:.44rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border:1px solid;}
+.zone-icon{font-size:2.2rem;margin-bottom:10px;filter:drop-shadow(0 0 12px var(--zone-a));}
+.zone-name{font-family:var(--font-title);font-size:.9rem;letter-spacing:.1em;color:var(--white);margin-bottom:4px;}
+.zone-desc{font-size:.72rem;color:var(--muted);line-height:1.5;margin-bottom:12px;}
+.zone-prog{height:3px;background:rgba(255,255,255,.06);overflow:hidden;margin-bottom:6px;}
+.zone-prog-fill{height:100%;transition:width .6s ease;}
+.zone-stat{font-family:var(--font-ui);font-size:.46rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+
+/* Players in world */
+.world-players{width:100%;max-width:860px;margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;}
+.wp-card{display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(11,0,24,.8);border:1px solid var(--border);flex:1;min-width:160px;}
+.wp-av{font-size:1.4rem;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:50%;}
+.wp-info{flex:1;}
+.wp-name{font-family:var(--font-ui);font-size:.55rem;font-weight:700;letter-spacing:.08em;color:var(--lavender);}
+.wp-level{font-size:.65rem;color:var(--muted);margin-top:1px;}
+.wp-xp{font-family:var(--font-ui);font-size:.5rem;color:var(--amber);}
+
+/* ═══════════════════════════════════
+   ZONE / DUNGEON VIEW
+═══════════════════════════════════ */
+#V_zone{flex:1;display:none;flex-direction:column;}
+#V_zone.on{display:flex;}
+.zone-header{padding:16px 24px;background:rgba(3,0,8,.9);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:16px;flex-shrink:0;}
+.zh-back{background:none;border:1px solid var(--border);color:var(--muted);font-family:var(--font-ui);
+  font-size:.52rem;letter-spacing:.15em;text-transform:uppercase;padding:8px 14px;cursor:pointer;transition:all .2s;}
+.zh-back:hover{color:var(--white);border-color:var(--border-hi);}
+.zh-name{font-family:var(--font-title);font-size:1rem;letter-spacing:.1em;color:var(--white);}
+.zh-prog{flex:1;margin-left:auto;max-width:140px;}
+.zone-content{flex:1;display:grid;grid-template-columns:1fr 320px;overflow:hidden;}
+
+/* dungeon scene */
+.dungeon-scene{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;}
+.dungeon-bg{position:absolute;inset:0;opacity:.5;}
+.dungeon-floor{position:absolute;bottom:0;left:0;right:0;height:35%;
+  background:repeating-linear-gradient(90deg,rgba(139,92,246,.06) 0px,rgba(139,92,246,.06) 1px,transparent 1px,transparent 40px),
+             repeating-linear-gradient(0deg,rgba(139,92,246,.06) 0px,rgba(139,92,246,.06) 1px,transparent 1px,transparent 40px);}
+.dungeon-chars{display:flex;gap:20px;align-items:flex-end;position:relative;z-index:2;}
+.dc-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.dc-name{font-family:var(--font-ui);font-size:.48rem;letter-spacing:.1em;text-transform:uppercase;color:var(--lavender);opacity:.8;}
+.dc-svg{filter:drop-shadow(0 0 20px rgba(139,92,246,.5));animation:idle 3s ease-in-out infinite;}
+@keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.dungeon-story{position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(transparent,rgba(3,0,8,.95) 30%);
+  padding:30px 28px 18px;z-index:3;}
+.ds-speaker{font-family:var(--font-ui);font-size:.48rem;letter-spacing:.18em;text-transform:uppercase;color:var(--pink);margin-bottom:4px;}
+.ds-text{font-size:.82rem;font-weight:700;color:var(--lavender);line-height:1.5;}
+
+/* quest panel */
+.quest-panel{border-left:1px solid var(--border);background:rgba(8,0,22,.97);overflow-y:auto;display:flex;flex-direction:column;}
+.quest-panel::-webkit-scrollbar{width:2px;}
+.quest-panel::-webkit-scrollbar-thumb{background:rgba(139,92,246,.3);}
+.qp-header{padding:16px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.qp-title{font-family:var(--font-ui);font-size:.55rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--purple);}
+.qp-body{flex:1;padding:14px;}
+.quest-item{background:rgba(139,92,246,.04);border:1px solid var(--border);margin-bottom:10px;position:relative;overflow:hidden;}
+.quest-item::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--zone-a,var(--purple)),transparent);}
+.qi-tag{font-family:var(--font-ui);font-size:.48rem;letter-spacing:.15em;text-transform:uppercase;
+  padding:8px 12px 4px;color:var(--zone-a,var(--purple));display:flex;justify-content:space-between;align-items:center;}
+.qi-reward{font-size:.65rem;color:var(--amber);padding:4px 12px 8px;border-bottom:1px solid var(--border);}
+.qi-story{font-size:.72rem;font-style:italic;color:var(--muted);padding:8px 12px;line-height:1.5;border-bottom:1px solid rgba(139,92,246,.08);}
+.qi-q{font-size:.82rem;font-weight:700;color:var(--lavender);padding:10px 12px 6px;line-height:1.4;}
+.qi-opts{padding:0 10px 10px;display:flex;flex-direction:column;gap:5px;}
+.qo{background:rgba(139,92,246,.05);border:1px solid var(--border);padding:8px 12px;cursor:pointer;
+  font-family:var(--font-body);font-weight:700;font-size:.75rem;color:var(--lavender);text-align:left;
+  transition:all .18s;position:relative;overflow:hidden;}
+.qo::after{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--purple);transform:scaleY(0);transition:transform .18s;}
+.qo:hover{background:rgba(139,92,246,.12);color:white;border-color:rgba(139,92,246,.4);}
+.qo:hover::after{transform:scaleY(1);}
+.qo.right{background:rgba(74,222,128,.06);border-color:rgba(74,222,128,.4);color:#6ee7b7;}
+.qo.right::after{background:var(--green);transform:scaleY(1);}
+.qo.wrong{background:rgba(248,113,113,.06);border-color:rgba(248,113,113,.4);color:#fca5a5;}
+.qi-result{margin:0 10px 10px;padding:8px 12px;font-size:.72rem;font-weight:700;line-height:1.5;border:1px solid;}
+.qi-result.win{background:rgba(74,222,128,.04);border-color:rgba(74,222,128,.25);color:#6ee7b7;}
+.qi-result.lose{background:rgba(248,113,113,.04);border-color:rgba(248,113,113,.25);color:#fca5a5;}
+
+/* ═══════════════════════════════════
+   CHARACTER VIEW
+═══════════════════════════════════ */
+#V_char{flex:1;display:none;overflow-y:auto;}
+#V_char.on{display:grid;grid-template-columns:1fr 300px;}
+.cv-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;
+  background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(109,40,217,.08) 0%,transparent 70%);
+  border-right:1px solid var(--border);}
+.cv-name{font-family:var(--font-title);font-size:1rem;letter-spacing:.18em;color:var(--lavender);margin-bottom:16px;text-align:center;}
+.cv-stats{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap;justify-content:center;}
+.cv-stat{display:flex;flex-direction:column;align-items:center;padding:10px 14px;background:rgba(11,0,24,.7);border:1px solid var(--border);}
+.cv-stat-n{font-family:var(--font-title);font-size:1.5rem;background:linear-gradient(135deg,var(--lavender),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.cv-stat-l{font-family:var(--font-ui);font-size:.45rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:2px;}
+.cv-wardrobe{padding:16px;overflow-y:auto;}
+.cv-wardrobe::-webkit-scrollbar{width:2px;}
+.cv-wardrobe::-webkit-scrollbar-thumb{background:rgba(139,92,246,.3);}
+.wrd-sec{margin-bottom:16px;}
+.wrd-lbl{font-family:var(--font-ui);font-size:.48rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--purple);display:flex;align-items:center;gap:8px;margin-bottom:8px;opacity:.8;}
+.wrd-lbl::after{content:'';flex:1;height:1px;background:rgba(139,92,246,.15);}
+.wrd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.wrd-item{background:rgba(139,92,246,.04);border:1px solid var(--border);padding:10px 5px;text-align:center;
+  cursor:pointer;transition:all .18s;position:relative;overflow:hidden;}
+.wrd-item:hover:not(.locked){border-color:rgba(139,92,246,.5);background:rgba(139,92,246,.1);}
+.wrd-item.on{border-color:rgba(244,114,182,.5);}
+.wrd-item.on::before{content:'✦';position:absolute;top:3px;left:4px;font-size:.5rem;color:var(--pink);}
+.wrd-item.locked{opacity:.35;cursor:default;}
+.wrd-em{font-size:1.3rem;display:block;margin-bottom:3px;}
+.wrd-nm{font-family:var(--font-ui);font-size:.44rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--lavender);line-height:1.3;}
+.lock-tag{position:absolute;bottom:0;left:0;right:0;font-size:.42rem;font-weight:900;padding:2px;text-align:center;
+  background:linear-gradient(90deg,rgba(139,92,246,.5),rgba(244,114,182,.5));letter-spacing:.04em;}
+
+/* ═══════════════════════════════════
+   LEADERBOARD / FRIENDS
+═══════════════════════════════════ */
+#V_friends{flex:1;display:none;overflow-y:auto;padding:24px;}
+#V_friends.on{display:block;}
+.lb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:14px;}
+.lb-card{background:rgba(11,0,24,.9);border:1px solid var(--border);padding:18px;position:relative;overflow:hidden;transition:border-color .2s;}
+.lb-card:hover{border-color:var(--border-hi);}
+.lb-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--purple),transparent);}
+.lb-rank{position:absolute;top:14px;right:14px;font-family:var(--font-title);font-size:1.6rem;font-weight:700;
+  color:rgba(139,92,246,.2);line-height:1;}
+.lb-av{font-size:2.2rem;margin-bottom:8px;}
+.lb-name{font-family:var(--font-title);font-size:.9rem;letter-spacing:.1em;color:var(--white);margin-bottom:2px;}
+.lb-level{font-family:var(--font-ui);font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+.lb-xp{font-family:var(--font-ui);font-size:.7rem;font-weight:700;color:var(--amber);margin:8px 0 4px;}
+.lb-items{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px;}
+.lb-badge{font-size:.7rem;padding:2px 8px;background:rgba(139,92,246,.1);border:1px solid var(--border);font-family:var(--font-ui);font-size:.42rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
+.lb-you{border-color:rgba(244,114,182,.4)!important;}
+.lb-you .lb-name{color:var(--pink);}
+.lb-bar{height:2px;background:rgba(139,92,246,.1);overflow:hidden;margin-top:8px;}
+.lb-bar-fill{height:100%;background:linear-gradient(90deg,var(--violet),var(--pink));transition:width .8s ease;}
+
+/* ═══════════════════════════════════
+   PUZZLE HUB
+═══════════════════════════════════ */
+#V_puzzle{flex:1;display:none;overflow-y:auto;padding:24px;}
+#V_puzzle.on{display:block;}
+.sudoku-wrap{display:flex;flex-direction:column;align-items:center;max-width:400px;margin:0 auto;}
+.sudoku-grid{display:grid;grid-template-columns:repeat(9,1fr);gap:1px;background:rgba(139,92,246,.15);
+  border:1px solid rgba(139,92,246,.4);overflow:hidden;width:100%;}
+.sc{background:rgba(8,0,22,.95);aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-ui);font-weight:700;font-size:.65rem;color:var(--lavender);cursor:pointer;border:none;transition:background .1s;}
+.sc:hover{background:rgba(139,92,246,.15);}
+.sc.gvn{color:var(--amber);cursor:default;}
+.sc.sel{background:rgba(139,92,246,.3)!important;}
+.sc.err{background:rgba(248,113,113,.1)!important;color:#fca5a5;}
+.sc.ok{color:var(--teal);}
+.sc:nth-child(3n){border-right:1px solid rgba(139,92,246,.4);}
+.sc:nth-child(n+19):nth-child(-n+27){border-bottom:1px solid rgba(139,92,246,.4);}
+.sc:nth-child(n+46):nth-child(-n+54){border-bottom:1px solid rgba(139,92,246,.4);}
+.numpad{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:10px 0;width:100%;max-width:320px;}
+.nb{background:rgba(139,92,246,.07);border:1px solid var(--border);color:var(--lavender);
+  font-family:var(--font-ui);font-weight:700;font-size:.62rem;padding:8px;cursor:pointer;transition:all .15s;}
+.nb:hover{background:rgba(139,92,246,.22);color:white;}
+
+/* ═══════════════════════════════════
+   MODALS & OVERLAYS
+═══════════════════════════════════ */
+.overlay{position:fixed;inset:0;z-index:200;background:rgba(3,0,8,.88);backdrop-filter:blur(14px);
+  display:flex;align-items:center;justify-content:center;animation:fo .3s ease;}
+@keyframes fo{from{opacity:0}to{opacity:1}}
+.modal{background:rgba(12,0,28,.98);border:1px solid rgba(139,92,246,.35);width:90%;max-width:420px;
+  position:relative;overflow:hidden;animation:mp .4s cubic-bezier(.34,1.56,.64,1);}
+@keyframes mp{from{transform:scale(.8) translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.modal::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--purple),var(--pink),transparent);}
+.modal-icon{font-size:3.5rem;text-align:center;padding:32px 0 12px;display:block;}
+.modal-title{font-family:var(--font-title);font-size:1.3rem;letter-spacing:.1em;text-align:center;
+  background:linear-gradient(135deg,var(--lavender),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;padding:0 24px 8px;}
+.modal-body{font-size:.78rem;color:var(--muted);text-align:center;padding:0 28px 24px;line-height:1.7;}
+.modal-btn{display:block;width:100%;font-family:var(--font-ui);font-size:.55rem;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;padding:15px;background:rgba(139,92,246,.1);border:none;border-top:1px solid var(--border);
+  color:var(--lavender);cursor:pointer;transition:all .2s;}
+.modal-btn:hover{background:rgba(139,92,246,.22);color:white;}
+
+/* TOAST */
+.toast{position:fixed;top:60px;right:0;z-index:300;background:rgba(12,0,28,.98);border:1px solid var(--border);
+  border-right:none;border-left:2px solid var(--pink);padding:10px 16px;max-width:240px;
+  transform:translateX(110%);transition:transform .35s cubic-bezier(.34,1.56,.64,1);}
+.toast.show{transform:translateX(0);}
+.toast-l{font-family:var(--font-ui);font-size:.44rem;letter-spacing:.18em;text-transform:uppercase;color:var(--purple);margin-bottom:2px;}
+.toast-m{font-size:.75rem;font-weight:700;color:var(--lavender);}
+
+/* PARTICLES */
+.pt{position:fixed;pointer-events:none;z-index:400;animation:pta var(--d,.7s) forwards;font-size:var(--s,1rem);}
+@keyframes pta{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--tx,0px),var(--ty,-60px)) scale(0)}}
+
+/* LOADING */
+.loading{display:flex;align-items:center;justify-content:center;gap:8px;padding:20px;font-family:var(--font-ui);font-size:.52rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);}
+.loading-dot{width:4px;height:4px;border-radius:50%;background:var(--purple);animation:ldot 1.2s ease-in-out infinite;}
+.loading-dot:nth-child(2){animation-delay:.2s;}
+.loading-dot:nth-child(3){animation-delay:.4s;}
+@keyframes ldot{0%,100%{transform:scale(.6);opacity:.3}50%{transform:scale(1.4);opacity:1}}
+
+/* mobile */
+@media(max-width:680px){
+  .world-grid{grid-template-columns:repeat(2,1fr);}
+  .zone-content{grid-template-columns:1fr;}
+  .quest-panel{max-height:50vh;}
+  #V_char.on{grid-template-columns:1fr;}
+  .cv-stage{border-right:none;border-bottom:1px solid var(--border);}
+  .tb-zone,.tnav:not(.on){display:none;}
+}
+</style>
+</head>
+<body>
+<div class="amb"></div>
+<div class="grain"></div>
+<div id="starsC"></div>
+
+<!-- ══════════════════════════════════
+     TITLE SCREEN
+══════════════════════════════════ -->
+<div id="S_title" class="scr on">
+  <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:60px 20px 30px;">
+    <div style="font-family:var(--font-ui);font-size:.52rem;letter-spacing:.4em;color:var(--purple);margin-bottom:16px;opacity:.7;">✦ &nbsp; MULTIPLAYER WORLD &nbsp; ✦</div>
+    <div class="t-logo">Star Realm<br>Online</div>
+    <div class="t-online">Open World · Quest Together · Unlock Everything</div>
+    <div class="t-tagline">Design your character. Explore dungeons with friends.<br>Solve quests to unlock legendary gear and power up your world.</div>
+
+    <div class="t-btns">
+      <button class="btn btn-pri" onclick="goTo('S_create')">▶ &nbsp; New Character</button>
+      <button class="btn btn-sec" onclick="loadExisting()">↩ &nbsp; Continue</button>
+    </div>
+
+    <div style="margin-top:24px;font-family:var(--font-ui);font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);">Players Online</div>
+    <div class="t-players" id="t-players">
+      <div class="loading"><div class="loading-dot"></div><div class="loading-dot"></div><div class="loading-dot"></div></div>
+    </div>
+  </div>
+  <div class="t-version">Star Realm Online v1.0 · Save your progress automatically</div>
+</div>
+
+<!-- ══════════════════════════════════
+     CHARACTER CREATION
+══════════════════════════════════ -->
+<div id="S_create" class="scr">
+  <div class="cc-wrap" style="margin:auto;overflow-y:auto;max-height:100%;padding:30px 20px;">
+    <div class="cc-panel">
+      <div class="cc-eyebrow">✦ Character Creation</div>
+      <div class="cc-title">Create Your Hero</div>
+
+      <div style="margin-bottom:20px;">
+        <label class="fl" for="cc-name">Character Name</label>
+        <input class="fi" id="cc-name" type="text" placeholder="Choose a name..." maxlength="14" onkeydown="if(event.key==='Enter')createChar()">
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <label class="fl">Choose Your Class</label>
+        <div class="avatar-grid" id="classGrid">
+          <div class="av-card picked" onclick="pickClass(0,this)"><span class="av-em">🔮</span><div class="av-nm">Mage</div></div>
+          <div class="av-card" onclick="pickClass(1,this)"><span class="av-em">⚔️</span><div class="av-nm">Warrior</div></div>
+          <div class="av-card" onclick="pickClass(2,this)"><span class="av-em">🌿</span><div class="av-nm">Ranger</div></div>
+          <div class="av-card" onclick="pickClass(3,this)"><span class="av-em">🎵</span><div class="av-nm">Bard</div></div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:24px;">
+        <label class="fl">Hair Color</label>
+        <div class="color-row" id="hairColorRow">
+          <div class="color-dot picked" style="background:#6d28d9;" onclick="pickHairColor(0,this)" title="Violet"></div>
+          <div class="color-dot" style="background:#f59e0b;" onclick="pickHairColor(1,this)" title="Gold"></div>
+          <div class="color-dot" style="background:#ec4899;" onclick="pickHairColor(2,this)" title="Rose"></div>
+          <div class="color-dot" style="background:#2dd4bf;" onclick="pickHairColor(3,this)" title="Teal"></div>
+          <div class="color-dot" style="background:#1e1b4b;" onclick="pickHairColor(4,this)" title="Midnight"></div>
+          <div class="color-dot" style="background:#f97316;" onclick="pickHairColor(5,this)" title="Ember"></div>
+          <div class="color-dot" style="background:#ffffff;border-color:rgba(139,92,246,.3);" onclick="pickHairColor(6,this)" title="Silver"></div>
+          <div class="color-dot" style="background:#16a34a;" onclick="pickHairColor(7,this)" title="Forest"></div>
+        </div>
+      </div>
+
+      <button class="btn btn-pri" style="width:100%;justify-content:center;padding:14px;" onclick="createChar()">
+        ✦ &nbsp; Enter the Star Realm
+      </button>
+      <div style="margin-top:10px;text-align:center;">
+        <button class="btn btn-sm" style="border:none;background:none;color:var(--muted);cursor:pointer;font-size:.52rem;letter-spacing:.1em;" onclick="goTo('S_title')">← Back</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     MAIN GAME
+══════════════════════════════════ -->
+<div id="S_game" class="scr">
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="tb-logo">✦ Star Realm</div>
+    <div class="tb-zone" id="tb-zone">World Map</div>
+    <div class="tb-nav">
+      <button class="tnav on" id="tn-world" onclick="showView('world')">🌍 World</button>
+      <button class="tnav" id="tn-char" onclick="showView('char')">👤 Character</button>
+      <button class="tnav" id="tn-friends" onclick="showView('friends')">👥 Players</button>
+      <button class="tnav" id="tn-puzzle" onclick="showView('puzzle')">🧩 Puzzle</button>
+    </div>
+    <div class="tb-player">
+      <div class="tb-avatar" id="tb-av">🔮</div>
+      <div>
+        <div class="tb-pname" id="tb-pname">—</div>
+        <div style="font-family:var(--font-ui);font-size:.42rem;color:var(--muted);" id="tb-xp">0 XP</div>
+      </div>
+    </div>
+  </div>
+  <div class="xp-bar"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
+
+  <div class="game-body">
+    <!-- WORLD MAP -->
+    <div id="V_world" class="on">
+      <div class="world-title">✦ The Star Realm</div>
+      <div class="world-sub">Choose a zone to explore · Complete quests to unlock gear</div>
+      <div class="world-grid" id="worldGrid"></div>
+      <div style="width:100%;max-width:860px;margin-top:14px;">
+        <div style="font-family:var(--font-ui);font-size:.48rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">✦ Players in this World</div>
+        <div class="world-players" id="worldPlayers">
+          <div class="loading"><div class="loading-dot"></div><div class="loading-dot"></div><div class="loading-dot"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ZONE VIEW -->
+    <div id="V_zone">
+      <div class="zone-header">
+        <button class="zh-back" onclick="showView('world')">← World Map</button>
+        <div class="zh-name" id="zone-title">—</div>
+        <div class="zh-prog" style="max-width:120px;">
+          <div style="font-family:var(--font-ui);font-size:.44rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:right;margin-bottom:3px;" id="zone-prog-label">0/0 Quests</div>
+          <div class="zone-prog"><div class="zone-prog-fill" id="zone-prog-bar" style="width:0%;background:var(--purple);"></div></div>
+        </div>
+      </div>
+      <div class="zone-content">
+        <div class="dungeon-scene" id="dungeonScene">
+          <div class="dungeon-bg" id="dungeonBg"></div>
+          <div class="dungeon-floor"></div>
+          <div class="dungeon-chars" id="dungeonChars"></div>
+          <div class="dungeon-story">
+            <div class="ds-speaker">GUIDE</div>
+            <div class="ds-text" id="ds-text">Enter a dungeon and begin your quest.</div>
+          </div>
+        </div>
+        <div class="quest-panel">
+          <div class="qp-header"><div class="qp-title">Active Quests</div></div>
+          <div class="qp-body" id="questBody"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHARACTER -->
+    <div id="V_char">
+      <div class="cv-stage">
+        <div class="cv-name" id="cv-name">—</div>
+        <svg id="mainSVG" viewBox="0 0 220 400" style="width:180px;filter:drop-shadow(0 0 30px rgba(139,92,246,.4));animation:idle 3s ease-in-out infinite;" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="110" cy="392" rx="52" ry="8" fill="rgba(139,92,246,.2)"/>
+          <g id="ms-legs"><rect x="80" y="286" width="22" height="84" rx="10" fill="#6d28d9"/><rect x="118" y="286" width="22" height="84" rx="10" fill="#6d28d9"/></g>
+          <g id="ms-shoes"><ellipse cx="91" cy="370" rx="17" ry="10" fill="#4c1d95"/><ellipse cx="129" cy="370" rx="17" ry="10" fill="#4c1d95"/><rect x="76" y="361" width="30" height="11" rx="5" fill="#4c1d95"/><rect x="114" y="361" width="30" height="11" rx="5" fill="#4c1d95"/></g>
+          <g id="ms-body"><rect x="68" y="172" width="84" height="124" rx="16" fill="#8b5cf6"/><rect x="104" y="172" width="12" height="124" rx="4" fill="rgba(255,255,255,.1)"/><rect x="68" y="258" width="84" height="12" rx="4" fill="rgba(0,0,0,.2)"/><rect x="32" y="178" width="36" height="13" rx="7" fill="#8b5cf6" transform="rotate(-16 50 178)"/><rect x="152" y="178" width="36" height="13" rx="7" fill="#8b5cf6" transform="rotate(16 170 178)"/></g>
+          <rect x="99" y="158" width="22" height="20" rx="7" fill="#fddcb5" id="ms-neck"/>
+          <g id="ms-head"><ellipse cx="110" cy="122" rx="48" ry="52" fill="#fddcb5" id="ms-face"/><ellipse cx="63" cy="124" rx="9" ry="12" fill="#fddcb5"/><ellipse cx="157" cy="124" rx="9" ry="12" fill="#fddcb5"/><ellipse cx="63" cy="124" rx="5.5" ry="7" fill="#f9a8a8" opacity=".55"/><ellipse cx="157" cy="124" rx="5.5" ry="7" fill="#f9a8a8" opacity=".55"/><ellipse cx="85" cy="137" rx="13" ry="7" fill="#fda4af" opacity=".38"/><ellipse cx="135" cy="137" rx="13" ry="7" fill="#fda4af" opacity=".38"/><ellipse cx="110" cy="143" rx="3.5" ry="2.5" fill="#f9a8a8"/><path d="M100 153 Q110 162 120 153" stroke="#f472b6" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
+          <g id="ms-hair"><ellipse cx="110" cy="80" rx="49" ry="32" fill="#6d28d9"/><rect x="61" y="78" width="17" height="58" rx="9" fill="#6d28d9"/><rect x="142" y="78" width="17" height="58" rx="9" fill="#6d28d9"/><rect x="80" y="60" width="60" height="34" rx="12" fill="#6d28d9"/><ellipse cx="91" cy="88" rx="13" ry="16" fill="#6d28d9"/><ellipse cx="110" cy="83" rx="10" ry="13" fill="#6d28d9"/><ellipse cx="129" cy="88" rx="13" ry="16" fill="#6d28d9"/><ellipse cx="96" cy="73" rx="10" ry="4.5" fill="rgba(255,255,255,.2)" transform="rotate(-18 96 73)"/></g>
+          <g id="ms-eyes"><ellipse cx="92" cy="122" rx="13" ry="14" fill="white"/><ellipse cx="128" cy="122" rx="13" ry="14" fill="white"/><ellipse cx="92" cy="124" rx="8.5" ry="10" fill="#6d28d9"/><ellipse cx="128" cy="124" rx="8.5" ry="10" fill="#6d28d9"/><circle cx="93" cy="124" r="5" fill="#0f0020"/><circle cx="129" cy="124" r="5" fill="#0f0020"/><circle cx="96" cy="119" r="3.2" fill="white"/><circle cx="132" cy="119" r="3.2" fill="white"/><path d="M80 111 Q92 105 104 111" stroke="#0f0020" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M116 111 Q128 105 140 111" stroke="#0f0020" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+          <g id="ms-acc"></g>
+        </svg>
+        <div class="cv-stats">
+          <div class="cv-stat"><div class="cv-stat-n" id="cv-xp">0</div><div class="cv-stat-l">XP</div></div>
+          <div class="cv-stat"><div class="cv-stat-n" id="cv-quests">0</div><div class="cv-stat-l">Quests</div></div>
+          <div class="cv-stat"><div class="cv-stat-n" id="cv-unlocks">0</div><div class="cv-stat-l">Unlocked</div></div>
+        </div>
+      </div>
+      <div class="cv-wardrobe" id="cvWardrobe"></div>
+    </div>
+
+    <!-- FRIENDS / LEADERBOARD -->
+    <div id="V_friends">
+      <div style="font-family:var(--font-title);font-size:1rem;letter-spacing:.15em;color:var(--lavender);margin-bottom:4px;">✦ Star Realm Players</div>
+      <div style="font-family:var(--font-ui);font-size:.48rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;">Live Leaderboard · Updates Every 30s</div>
+      <div class="lb-grid" id="lbGrid">
+        <div class="loading"><div class="loading-dot"></div><div class="loading-dot"></div><div class="loading-dot"></div></div>
+      </div>
+    </div>
+
+    <!-- PUZZLE -->
+    <div id="V_puzzle">
+      <div style="font-family:var(--font-title);font-size:1rem;letter-spacing:.15em;color:var(--lavender);margin-bottom:4px;">✦ Logic Vault</div>
+      <div style="font-family:var(--font-ui);font-size:.48rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Solve the Sudoku · Earn 40 XP · Unlock the Vault Badge</div>
+      <div style="font-size:.75rem;color:var(--muted);font-style:italic;margin-bottom:16px;max-width:420px;line-height:1.5;">"In the depths of the Star Realm, the Logic Vault holds secrets seen only by those who can fill the ancient grid. Every row, column, and 3×3 chamber must contain digits 1 through 9."</div>
+      <div class="sudoku-wrap" id="sudokuWrap">
+        <div class="sudoku-grid" id="sudG"></div>
+        <div class="numpad" id="sudNumpad"></div>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:4px;">
+          <button class="btn btn-sm" style="border-color:rgba(248,113,113,.3);color:#fca5a5;" onclick="initSud();renderSud()">Reset</button>
+        </div>
+        <div id="sudMsg" style="margin-top:12px;font-family:var(--font-ui);font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;text-align:center;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="overlay" id="modal" style="display:none;">
+  <div class="modal">
+    <span class="modal-icon" id="m-icon">✨</span>
+    <div class="modal-title" id="m-title">—</div>
+    <div class="modal-body" id="m-body">—</div>
+    <button class="modal-btn" id="m-btn" onclick="closeModal()">✦ &nbsp; Continue</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"><div class="toast-l">Notification</div><div class="toast-msg" id="toast-m">—</div></div>
+
+<script>
+// ══════════════════════════════════════════════════
+// STORAGE — uses artifact persistent storage for
+// shared multiplayer data, localStorage for local
+// ══════════════════════════════════════════════════
+const LS = {
+  get(k){ try{ return JSON.parse(localStorage.getItem('sro_'+k)); }catch{ return null; } },
+  set(k,v){ localStorage.setItem('sro_'+k, JSON.stringify(v)); }
+};
+
+// Shared storage wrappers (artifact persistent storage)
+async function sharedGet(key) {
+  try {
+    const result = await window.storage.get(key, true);
+    return result ? JSON.parse(result.value) : null;
+  } catch { return null; }
+}
+async function sharedSet(key, value) {
+  try {
+    await window.storage.set(key, JSON.stringify(value), true);
+  } catch { /* offline mode */ }
+}
+async function sharedList(prefix) {
+  try {
+    const result = await window.storage.list(prefix, true);
+    return result ? result.keys : [];
+  } catch { return []; }
+}
+
+// ══════════════════════════════════════════════════
+// LOCAL PLAYER STATE
+// ══════════════════════════════════════════════════
+let P = LS.get('player') || null;  // local player
+const CLASS_ICONS = ['🔮','⚔️','🌿','🎵'];
+const CLASS_NAMES = ['Mage','Warrior','Ranger','Bard'];
+const HAIR_COLORS = ['#6d28d9','#f59e0b','#ec4899','#2dd4bf','#1e1b4b','#f97316','#e2e8f0','#16a34a'];
+const BODY_COLORS = ['#8b5cf6','#ef4444','#22c55e','#f59e0b','#3b82f6','#ec4899','#14b8a6','#a855f7'];
+
+let selClass=0, selHairColor=0;
+function pickClass(n,el){ selClass=n; document.querySelectorAll('#classGrid .av-card').forEach(c=>c.classList.remove('picked')); el.classList.add('picked'); }
+function pickHairColor(n,el){ selHairColor=n; document.querySelectorAll('#hairColorRow .color-dot').forEach(c=>c.classList.remove('picked')); el.classList.add('picked'); }
+
+// ══════════════════════════════════════════════════
+// STARS
+// ══════════════════════════════════════════════════
+(()=>{
+  const c=document.getElementById('starsC');
+  for(let i=0;i<90;i++){
+    const s=document.createElement('div'); s.className='st';
+    const sz=Math.random()*2.2+.4;
+    Object.assign(s.style,{width:sz+'px',height:sz+'px',left:Math.random()*100+'%',top:Math.random()*100+'%','--d':(1.5+Math.random()*5)+'s','animation-delay':(Math.random()*7)+'s',opacity:Math.random()*.4+.05});
+    c.appendChild(s);
+  }
+})();
+
+// ══════════════════════════════════════════════════
+// ZONES DATA
+// ══════════════════════════════════════════════════
+const ZONES = [
+  { id:'crystal', name:'Crystal Caverns', icon:'💎', desc:'Ancient caves full of glowing gems and numerical puzzles. The math is carved into the walls.',
+    color:'#8b5cf6', colorB:'#c4b5fd', bg:'linear-gradient(135deg,rgba(109,40,217,.15),rgba(196,181,253,.05))',
+    quests:['math_1','math_2','math_3'], unlockXP:0 },
+  { id:'lunar', name:'Lunar Sanctum', icon:'🌙', desc:'The moon\'s secret library. Ancient science scrolls float through silver mist.',
+    color:'#2dd4bf', colorB:'#a5f3fc', bg:'linear-gradient(135deg,rgba(20,184,166,.12),rgba(165,243,252,.04))',
+    quests:['sci_1','sci_2'], unlockXP:30 },
+  { id:'ancient', name:'Ancient Ruins', icon:'🏛️', desc:'Lost civilizations left their stories here. Decipher them to claim legendary relics.',
+    color:'#f59e0b', colorB:'#fde68a', bg:'linear-gradient(135deg,rgba(245,158,11,.12),rgba(253,230,138,.04))',
+    quests:['ss_1','ss_2'], unlockXP:60 },
+  { id:'archive', name:'Star Archive', icon:'📖', desc:'A floating library between worlds. Only those who understand stories may take from it.',
+    color:'#60a5fa', colorB:'#bfdbfe', bg:'linear-gradient(135deg,rgba(96,165,250,.12),rgba(191,219,254,.04))',
+    quests:['read_1','writ_1'], unlockXP:90 },
+  { id:'logicvault', name:'Logic Vault', icon:'🧩', desc:'The deepest chamber. Logic and riddles guard legendary equipment.',
+    color:'#fb923c', colorB:'#fed7aa', bg:'linear-gradient(135deg,rgba(251,146,60,.12),rgba(254,215,170,.04))',
+    quests:['puz_1','puz_2'], unlockXP:120 },
+  { id:'dragon', name:'Dragon Spire', icon:'🐉', desc:'The pinnacle of the Star Realm. Only the most powerful heroes reach here.',
+    color:'#f472b6', colorB:'#fbcfe8', bg:'linear-gradient(135deg,rgba(244,114,182,.12),rgba(251,207,232,.04))',
+    quests:['math_4'], unlockXP:160, locked:true },
+];
+
+// ══════════════════════════════════════════════════
+// WARDROBE DATA
+// ══════════════════════════════════════════════════
+const WRD = {
+  hair:[
+    {n:'Void Wave',e:'💜',xp:0},{n:'Star Tails',e:'⭐',xp:30,q:'math_1'},{n:'Moon Bun',e:'🌙',xp:55,q:'sci_1'},
+    {n:'Blossom',e:'🌸',xp:80,q:'ss_1'},{n:'Galaxy Braid',e:'🌌',xp:110,q:'read_1'},{n:'Neon Fade',e:'⚡',xp:150,q:'writ_1'},
+  ],
+  outfit:[
+    {n:'Academy',e:'🎀',xp:0},{n:'Starlight',e:'✨',xp:40,q:'math_2'},{n:'Dark Lotus',e:'🖤',xp:70,q:'sci_2'},
+    {n:'Royal Mantle',e:'👑',xp:100,q:'ss_2'},{n:'Arcane Robe',e:'🔮',xp:140,q:'puz_1'},{n:'Nebula',e:'🌌',xp:190,q:'math_3'},
+  ],
+  acc:[
+    {n:'None',e:'·',xp:0},{n:'Star Wand',e:'🌟',xp:25,q:'math_1'},{n:'Cat Ears',e:'🐱',xp:45,q:'sci_1'},
+    {n:'Petal Crown',e:'🌺',xp:65,q:'ss_1'},{n:'Wings',e:'🪶',xp:105,q:'read_1'},{n:'Dragon',e:'🐉',xp:170,q:'puz_2'},
+  ],
+  shoes:[
+    {n:'Velvet Boots',e:'👢',xp:0},{n:'Cloud Steps',e:'☁️',xp:35,q:'sci_1'},{n:'Glass Heels',e:'💎',xp:75,q:'ss_2'},
+    {n:'Ember Kicks',e:'🔥',xp:125,q:'puz_1'},{n:'Moon Flats',e:'🌙',xp:90,q:'read_1'},
+  ],
+};
+
+// ══════════════════════════════════════════════════
+// ALL QUESTS
+// ══════════════════════════════════════════════════
+const QUESTS = {
+  math_1:{id:'math_1',tag:'Crystal Cipher',color:'#8b5cf6',
+    lore:'The crystal vault door displays an ancient equation. Only the correct value will unlock it.',
+    reward:{type:'acc',idx:1},
+    q:'The door reads: If 3x + 7 = 22, what is x?',
+    opts:['x = 3','x = 5','x = 7','x = 4'],ans:1,
+    ok:'3x = 15, so x = 5. The vault door glows and slides open. The Star Wand floats toward you.'},
+  math_2:{id:'math_2',tag:'The Weaver\'s Thread',color:'#c084fc',
+    lore:'The Crystal Weaver guards the Starlight outfit. She asks you to simplify her pattern code.',
+    reward:{type:'outfit',idx:1},
+    q:'Simplify: 2(3x − 4) + 5x',
+    opts:['6x − 4','5x − 8','11x − 8','11x + 8'],ans:2,
+    ok:'Distribute: 6x − 8 + 5x = 11x − 8. The loom stills. The Starlight outfit folds itself toward you.'},
+  math_3:{id:'math_3',tag:'Geometric Gate',color:'#818cf8',
+    lore:'The Nebula Gate is sealed with a geometric lock. Calculate its measure to proceed.',
+    reward:{type:'outfit',idx:5},
+    q:'A triangle: base 8, height 5. What is the area?',
+    opts:['40','13','80','20'],ans:3,
+    ok:'½ × 8 × 5 = 20. The gate dissolves into star particles. The Nebula outfit assembles around you.'},
+  math_4:{id:'math_4',tag:'Dragon\'s Challenge',color:'#f472b6',
+    lore:'The Dragon of the Spire poses its ultimate riddle. Only true scholars may claim the reward.',
+    reward:{type:'outfit',idx:4},
+    q:'A palindrome reads the same forwards and backwards (like 121). How many 3-digit palindromes exist?',
+    opts:['81','90','100','99'],ans:1,
+    ok:'Format ABA: A∈{1-9} (9 choices) × B∈{0-9} (10 choices) = 90! The dragon bows.'},
+  sci_1:{id:'sci_1',tag:'Moon Cell Mystery',color:'#2dd4bf',
+    lore:'A fading creature needs the right power source identified. What gives living things their energy?',
+    reward:{type:'acc',idx:2},
+    q:'Which organelle is the powerhouse of the cell?',
+    opts:['Nucleus','Cell Wall','Mitochondria','Ribosome'],ans:2,
+    ok:'Mitochondria produce energy (ATP) for cells. The creature revives. Cat Ears float to you as thanks.'},
+  sci_2:{id:'sci_2',tag:'Force Storm Dojo',color:'#06b6d4',
+    lore:'The Dojo Master tests your knowledge of the forces that govern the cosmos.',
+    reward:{type:'outfit',idx:2},
+    q:'Which correctly describes Newton\'s First Law?',
+    opts:['F = ma','Objects in motion stay in motion unless acted on by a force','Every action has an equal reaction','Gravity accelerates all objects equally'],ans:1,
+    ok:'Inertia — objects resist changes in motion. The Master unseals the vault. The Dark Lotus outfit emerges.'},
+  ss_1:{id:'ss_1',tag:'Ancient Seal',color:'#f59e0b',
+    lore:'A passage sealed by an ancient civilization guards the Blossom hairstyle. Identify the builders.',
+    reward:{type:'hair',idx:3},
+    q:'Which civilization built the Great Pyramids of Giza?',
+    opts:['Roman','Ancient Greece','Ancient Egypt','Mesopotamia'],ans:2,
+    ok:'Ancient Egypt — one of history\'s greatest civilizations. The seal breaks. Petals weave into your hair.'},
+  ss_2:{id:'ss_2',tag:'The Trade Court',color:'#eab308',
+    lore:'The Royal Trade Court awards Glass Heels only to those who understand the invisible force of commerce.',
+    reward:{type:'shoes',idx:2},
+    q:'When demand rises but supply stays low, prices tend to...',
+    opts:['Stay the same','Decrease','Rise — Supply & Demand','Be set by rulers'],ans:2,
+    ok:'Supply & Demand drives all economies. The court cheers. Glass Heels slide across the marble to you.'},
+  read_1:{id:'read_1',tag:'Archive Cipher',color:'#60a5fa',
+    lore:'The Star Archive requires understanding what authors truly do beneath the surface of their words.',
+    reward:{type:'acc',idx:4},
+    q:'What is the "theme" of a story?',
+    opts:['Where events take place','The main character\'s name','The central message the author explores','The sequence of plot events'],ans:2,
+    ok:'Theme is the deeper truth a story reveals about being human. Feather Wings drift down from the shelves.'},
+  writ_1:{id:'writ_1',tag:'Scroll of Voices',color:'#a78bfa',
+    lore:'The Neon Fade hairstyle is locked inside the Scroll of Voices — responding only to great writers.',
+    reward:{type:'hair',idx:5},
+    q:'In writing, what is a "hook"?',
+    opts:['A punctuation type','The essay\'s conclusion','An opening that immediately grabs readers','A citation style'],ans:2,
+    ok:'A hook pulls readers in before they can look away. The Neon Fade colors bloom through your hair.'},
+  puz_1:{id:'puz_1',tag:'Vault Riddle',color:'#fb923c',
+    lore:'The Logic Vault\'s guardian poses a classic puzzle. Those who rush will fail. Think.',
+    reward:{type:'outfit',idx:4},
+    q:'A tournament has 16 players. Each match eliminates exactly one. How many matches crown a champion?',
+    opts:['16','8','32','15'],ans:3,
+    ok:'15 — because 15 players must be eliminated. One per match. The guardian steps aside. Arcane Robes emerge.'},
+  puz_2:{id:'puz_2',tag:'Dragon\'s Wager',color:'#4ade80',
+    lore:'A small dragon poses its most legendary riddle — the one that tricks nearly everyone.',
+    reward:{type:'acc',idx:5},
+    q:'A bat and ball cost $1.10. The bat costs $1.00 more than the ball. How much is the ball?',
+    opts:['$0.10','$0.05','$0.15','$0.20'],ans:1,
+    ok:'$0.05! Most say $0.10 — but then bat = $1.10 and total = $1.20. The dragon leaps to your shoulder.'},
+};
+
+// ══════════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════════
+function goTo(id){
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  if(id==='S_title') loadTitlePlayers();
+}
+let curView = 'world';
+function showView(v){
+  curView=v;
+  document.querySelectorAll('.game-body > div[id^="V_"]').forEach(d=>d.classList.remove('on'));
+  document.getElementById('V_'+v).classList.add('on');
+  document.querySelectorAll('.tnav').forEach(b=>b.classList.remove('on'));
+  const tn = document.getElementById('tn-'+v);
+  if(tn) tn.classList.add('on');
+  const zoneLabels = {world:'World Map',zone:'—',char:'Character',friends:'Players',puzzle:'Logic Vault'};
+  document.getElementById('tb-zone').textContent = zoneLabels[v]||'—';
+  if(v==='world') renderWorld();
+  if(v==='char') renderCharView();
+  if(v==='friends') renderLeaderboard();
+  if(v==='puzzle'){ if(!sudSt)initSud(); renderSud(); }
+}
+
+// ══════════════════════════════════════════════════
+// TITLE SCREEN — show online players
+// ══════════════════════════════════════════════════
+async function loadTitlePlayers(){
+  const keys = await sharedList('player:');
+  const players = [];
+  for(const k of keys.slice(0,6)){
+    const p = await sharedGet(k);
+    if(p) players.push(p);
+  }
+  const el = document.getElementById('t-players');
+  if(!players.length){ el.innerHTML='<div style="font-family:var(--font-ui);font-size:.5rem;letter-spacing:.12em;color:var(--muted);">Be the first to enter!</div>'; return; }
+  el.innerHTML = players.map(p=>`<div class="t-pip"><div class="pip-dot"></div><span style="font-family:var(--font-ui);font-size:.55rem;font-weight:700;letter-spacing:.06em;">${CLASS_ICONS[p.cls]||'🔮'} ${p.name}</span><span style="color:var(--amber);font-family:var(--font-ui);font-size:.48rem;margin-left:4px;">${p.xp||0} XP</span></div>`).join('');
+}
+
+// ══════════════════════════════════════════════════
+// CHARACTER CREATION
+// ══════════════════════════════════════════════════
+async function createChar(){
+  const nm = document.getElementById('cc-name').value.trim();
+  if(!nm){ showToast('Enter a name first.'); return; }
+  P = {
+    name:nm, cls:selClass, hairColor:selHairColor,
+    xp:0, donequests:[], unlocked:['hair_0','outfit_0','acc_0','shoes_0'],
+    equipped:{hair:0,outfit:0,acc:-1,shoes:0},
+    puzzleSolved:false, joined:Date.now()
+  };
+  LS.set('player',P);
+  await sharedSet('player:'+nm, { name:nm, cls:selClass, hairColor:selHairColor, xp:0, donequests:[] });
+  initGame();
+}
+async function loadExisting(){
+  P = LS.get('player');
+  if(!P){ showToast('No saved character. Create one first.'); goTo('S_create'); return; }
+  initGame();
+}
+
+// ══════════════════════════════════════════════════
+// GAME INIT
+// ══════════════════════════════════════════════════
+function initGame(){
+  goTo('S_game');
+  document.getElementById('tb-pname').textContent = P.name;
+  document.getElementById('tb-av').textContent = CLASS_ICONS[P.cls]||'🔮';
+  updateXP();
+  showView('world');
+  startAutoSync();
+}
+function updateXP(){
+  const maxXP=250;
+  document.getElementById('xpFill').style.width=Math.min(P.xp/maxXP*100,100)+'%';
+  document.getElementById('tb-xp').textContent=P.xp+' XP';
+}
+async function saveToCloud(){
+  if(!P) return;
+  await sharedSet('player:'+P.name,{name:P.name,cls:P.cls,hairColor:P.hairColor,xp:P.xp,donequests:P.donequests,equipped:P.equipped,unlocked:P.unlocked});
+  LS.set('player',P);
+}
+function startAutoSync(){
+  setInterval(()=>{
+    if(curView==='friends') renderLeaderboard();
+    if(curView==='world') renderWorldPlayers();
+  },15000);
+}
+
+// ══════════════════════════════════════════════════
+// WORLD MAP
+// ══════════════════════════════════════════════════
+function renderWorld(){
+  const grid = document.getElementById('worldGrid');
+  grid.innerHTML = ZONES.map(z=>{
+    const locked = P.xp < z.unlockXP;
+    const done = (z.quests||[]).filter(q=>P.donequests.includes(q)).length;
+    const total = (z.quests||[]).length;
+    const pct = total>0 ? Math.round(done/total*100) : 0;
+    return `<div class="zone-card${locked?' locked':''}" style="--zone-a:${z.color};--zone-b:${z.colorB};background:rgba(11,0,24,.9);" onclick="${locked?'':`enterZone('${z.id}')`}">
+      <div class="zone-bg">${z.icon}</div>
+      <div class="zone-badge" style="color:${z.color};border-color:${z.color}40;background:${z.color}12;">${locked?'🔒 '+z.unlockXP+' XP':`${done}/${total} Done`}</div>
+      <div class="zone-icon">${z.icon}</div>
+      <div class="zone-name">${z.name}</div>
+      <div class="zone-desc">${z.desc}</div>
+      <div class="zone-prog"><div class="zone-prog-fill" style="width:${pct}%;background:linear-gradient(90deg,${z.color},${z.colorB});"></div></div>
+      <div class="zone-stat">${locked?`Unlocks at ${z.unlockXP} XP`:`${pct}% complete`}</div>
+    </div>`;
+  }).join('');
+  renderWorldPlayers();
+}
+async function renderWorldPlayers(){
+  const el = document.getElementById('worldPlayers');
+  const keys = await sharedList('player:');
+  const players=[];
+  for(const k of keys.slice(0,8)){
+    const p=await sharedGet(k);
+    if(p)players.push(p);
+  }
+  if(!players.length){ el.innerHTML='<div style="font-family:var(--font-ui);font-size:.5rem;letter-spacing:.1em;color:var(--muted);">No other players yet — share this link with friends!</div>'; return; }
+  players.sort((a,b)=>(b.xp||0)-(a.xp||0));
+  el.innerHTML=players.map(p=>`<div class="wp-card">
+    <div class="wp-av" style="background:${HAIR_COLORS[p.hairColor||0]}22;border:1px solid ${HAIR_COLORS[p.hairColor||0]}44;">${CLASS_ICONS[p.cls]||'🔮'}</div>
+    <div class="wp-info"><div class="wp-name">${p.name}${p.name===P.name?' (you)':''}</div><div class="wp-level">${CLASS_NAMES[p.cls]||'Hero'} · ${(p.donequests||[]).length} quests</div></div>
+    <div class="wp-xp">${p.xp||0} XP</div>
+  </div>`).join('');
+}
+
+// ══════════════════════════════════════════════════
+// ZONE / DUNGEON
+// ══════════════════════════════════════════════════
+let curZone = null;
+function enterZone(zid){
+  curZone = ZONES.find(z=>z.id===zid);
+  if(!curZone) return;
+  showView('zone');
+  document.getElementById('V_zone').classList.add('on');
+  document.getElementById('zone-title').textContent = `${curZone.icon} ${curZone.name}`;
+  document.getElementById('tb-zone').textContent = curZone.name;
+  // set dungeon background
+  document.getElementById('dungeonBg').style.background=curZone.bg;
+  // characters in dungeon
+  renderDungeonChars();
+  renderZoneQuests();
+  setDungeonStory(`Welcome to the ${curZone.name}. Solve the quests to claim legendary rewards.`);
+}
+function renderDungeonChars(){
+  const el=document.getElementById('dungeonChars');
+  // show your character + any friends who've done quests here
+  el.innerHTML=`<div class="dc-wrap">
+    <div class="dc-name">${P.name}</div>
+    ${buildMiniChar(P,120)}
+  </div>`;
+}
+function buildMiniChar(player, size=100){
+  const hc=HAIR_COLORS[player.hairColor||0];
+  const eq=player.equipped||{};
+  const bc=BODY_COLORS[player.cls||0];
+  return `<svg viewBox="0 0 220 400" width="${size}" style="filter:drop-shadow(0 0 16px rgba(139,92,246,.5));animation:idle 3s ease-in-out infinite ${Math.random()*2}s;" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="110" cy="392" rx="50" ry="8" fill="rgba(139,92,246,.2)"/>
+    <rect x="80" y="290" width="22" height="82" rx="10" fill="${bc}"/>
+    <rect x="118" y="290" width="22" height="82" rx="10" fill="${bc}"/>
+    <ellipse cx="91" cy="372" rx="16" ry="9" fill="${shadeColor(bc,-30)}"/><ellipse cx="129" cy="372" rx="16" ry="9" fill="${shadeColor(bc,-30)}"/>
+    <rect x="68" y="172" width="84" height="126" rx="16" fill="${bc}"/>
+    <rect x="104" y="172" width="12" height="126" rx="4" fill="rgba(255,255,255,.1)"/>
+    <rect x="32" y="178" width="36" height="13" rx="7" fill="${bc}" transform="rotate(-16 50 178)"/>
+    <rect x="152" y="178" width="36" height="13" rx="7" fill="${bc}" transform="rotate(16 170 178)"/>
+    <rect x="99" y="160" width="22" height="18" rx="7" fill="#fddcb5"/>
+    <ellipse cx="110" cy="122" rx="48" ry="52" fill="#fddcb5"/>
+    <ellipse cx="63" cy="124" rx="9" ry="12" fill="#fddcb5"/>
+    <ellipse cx="157" cy="124" rx="9" ry="12" fill="#fddcb5"/>
+    <ellipse cx="85" cy="137" rx="13" ry="7" fill="#fda4af" opacity=".35"/>
+    <ellipse cx="135" cy="137" rx="13" ry="7" fill="#fda4af" opacity=".35"/>
+    <ellipse cx="110" cy="143" rx="3.5" ry="2.5" fill="#f9a8a8"/>
+    <path d="M100 153 Q110 162 120 153" stroke="#f472b6" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="110" cy="80" rx="49" ry="32" fill="${hc}"/>
+    <rect x="61" y="78" width="17" height="58" rx="9" fill="${hc}"/>
+    <rect x="142" y="78" width="17" height="58" rx="9" fill="${hc}"/>
+    <rect x="80" y="60" width="60" height="34" rx="12" fill="${hc}"/>
+    <ellipse cx="91" cy="88" rx="13" ry="16" fill="${hc}"/>
+    <ellipse cx="129" cy="88" rx="13" ry="16" fill="${hc}"/>
+    <ellipse cx="96" cy="73" rx="10" ry="4.5" fill="rgba(255,255,255,.2)" transform="rotate(-18 96 73)"/>
+    <ellipse cx="92" cy="122" rx="13" ry="14" fill="white"/>
+    <ellipse cx="128" cy="122" rx="13" ry="14" fill="white"/>
+    <ellipse cx="92" cy="124" rx="8.5" ry="10" fill="#6d28d9"/>
+    <ellipse cx="128" cy="124" rx="8.5" ry="10" fill="#6d28d9"/>
+    <circle cx="93" cy="124" r="5" fill="#0f0020"/>
+    <circle cx="129" cy="124" r="5" fill="#0f0020"/>
+    <circle cx="96" cy="119" r="3.2" fill="white"/>
+    <circle cx="132" cy="119" r="3.2" fill="white"/>
+    <path d="M80 111 Q92 105 104 111" stroke="#0f0020" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M116 111 Q128 105 140 111" stroke="#0f0020" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </svg>`;
+}
+function shadeColor(color,amount){
+  try{const c=color.replace('#','');const n=parseInt(c,16);const r=Math.max(0,Math.min(255,(n>>16)+amount));const g=Math.max(0,Math.min(255,((n>>8)&0xFF)+amount));const b=Math.max(0,Math.min(255,(n&0xFF)+amount));return`#${((r<<16)|(g<<8)|b).toString(16).padStart(6,'0')}`;}catch{return color;}
+}
+
+function renderZoneQuests(){
+  const zone=curZone;
+  const el=document.getElementById('questBody');
+  const avail=(zone.quests||[]).filter(q=>!P.donequests.includes(q));
+  const done=(zone.quests||[]).filter(q=>P.donequests.includes(q));
+  const total=zone.quests?.length||0;
+  const doneN=done.length;
+  document.getElementById('zone-prog-label').textContent=`${doneN}/${total} Quests`;
+  document.getElementById('zone-prog-bar').style.width=(total>0?doneN/total*100:0)+'%';
+
+  let h='';
+  if(!avail.length && done.length){
+    h=`<div style="text-align:center;padding:40px 16px;"><div style="font-size:2.5rem;margin-bottom:12px;">🏆</div><div style="font-family:var(--font-title);font-size:.9rem;letter-spacing:.1em;color:var(--lavender);margin-bottom:6px;">Zone Complete!</div><div style="font-size:.72rem;color:var(--muted);">You've conquered the ${zone.name}.</div></div>`;
+  } else {
+    avail.forEach(qid=>{
+      const q=QUESTS[qid]; if(!q) return;
+      const rItem=WRD[q.reward.type][q.reward.idx];
+      h+=`<div class="quest-item" style="--zone-a:${zone.color};">
+        <div class="qi-tag">${q.tag}<span style="font-size:.62rem;font-weight:700;">${CLASS_ICONS[P.cls]} ${CLASS_NAMES[P.cls]}</span></div>
+        <div class="qi-reward">🎁 Reward: ${rItem.e} ${rItem.n}</div>
+        <div class="qi-story">${q.lore}</div>
+        <div class="qi-q">${q.q}</div>
+        <div class="qi-opts">${q.opts.map((o,i)=>`<button class="qo" id="qo_${q.id}_${i}" onclick="answerQuest('${q.id}',${i})">${o}</button>`).join('')}</div>
+        <div id="qr_${q.id}" style="display:none;"></div>
+      </div>`;
+    });
+  }
+  if(done.length){
+    h+=`<div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(139,92,246,.1);">
+      ${done.map(qid=>{const q=QUESTS[qid];if(!q)return'';const r=WRD[q.reward.type][q.reward.idx];return`<div style="display:flex;align-items:center;gap:6px;padding:6px 0;font-size:.7rem;font-weight:700;color:rgba(74,222,128,.5);border-bottom:1px solid rgba(74,222,128,.06);">✦ ${q.tag} — ${r.e} ${r.n} unlocked</div>`;}).join('')}
+    </div>`;
+  }
+  el.innerHTML=h||'<div style="font-size:.75rem;color:var(--muted);padding:16px;">No quests available here.</div>';
+}
+
+function answerQuest(qid,chosen){
+  const q=QUESTS[qid]; if(!q) return;
+  document.querySelectorAll(`[id^="qo_${qid}"]`).forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.ans)b.classList.add('right');
+    else if(i===chosen)b.classList.add('wrong');
+  });
+  const el=document.getElementById('qr_'+qid);
+  el.style.display='block';
+  if(chosen===q.ans){
+    el.innerHTML=`<div class="qi-result win">✦ ${q.ok}</div>`;
+    setDungeonStory(q.ok);
+    setTimeout(()=>grantQuestReward(q),900);
+  } else {
+    el.innerHTML=`<div class="qi-result lose">The correct answer: <strong style="color:var(--lavender);">${q.opts[q.ans]}</strong><br><span style="opacity:.7;">${q.ok}</span></div>
+    <div style="padding:0 10px 10px;"><button class="btn btn-sm" style="border-color:var(--border);color:var(--muted);" onclick="renderZoneQuests()">↺ Continue</button></div>`;
+  }
+}
+
+async function grantQuestReward(q){
+  if(!P.donequests.includes(q.id)) P.donequests.push(q.id);
+  const uk=q.reward.type+'_'+q.reward.idx;
+  if(!P.unlocked.includes(uk)) P.unlocked.push(uk);
+  P.xp += 25;
+  P.equipped[q.reward.type] = q.reward.idx;
+  await saveToCloud();
+  updateXP();
+  updateMainChar();
+  const r=WRD[q.reward.type][q.reward.idx];
+  spawnParticles();
+  showModal(r.e, r.n+' Unlocked!', `New item added to your wardrobe and equipped. Head to Character to mix and match your look. +25 XP earned.`);
+  renderZoneQuests();
+}
+function setDungeonStory(t){ const el=document.getElementById('ds-text'); el.style.animation='none'; requestAnimationFrame(()=>{ el.style.animation=''; el.textContent=t; }); }
+
+// ══════════════════════════════════════════════════
+// CHARACTER VIEW + WARDROBE
+// ══════════════════════════════════════════════════
+function renderCharView(){
+  document.getElementById('cv-name').textContent=`${CLASS_ICONS[P.cls]} ${P.name}`;
+  document.getElementById('cv-xp').textContent=P.xp;
+  document.getElementById('cv-quests').textContent=P.donequests.length;
+  document.getElementById('cv-unlocks').textContent=P.unlocked.length;
+  updateMainChar();
+  renderWardrobePanel();
+}
+function renderWardrobePanel(){
+  const secs=[['hair','Hair'],['outfit','Outfit'],['acc','Accessory'],['shoes','Footwear']];
+  document.getElementById('cvWardrobe').innerHTML=secs.map(([k,lbl])=>`
+    <div class="wrd-sec">
+      <div class="wrd-lbl">${lbl}</div>
+      <div class="wrd-grid">
+        ${WRD[k].map((item,idx)=>{
+          const uk=k+'_'+idx;
+          const unlocked=P.unlocked.includes(uk)||idx===0;
+          const on=P.equipped[k]===idx;
+          return `<div class="wrd-item${unlocked?'':' locked'}${on?' on':''}" onclick="${unlocked?`equipItem('${k}',${idx})`:''}">
+            ${on?'<span class="wrd-on-badge">✦</span>':''}
+            <span class="wrd-em">${item.e}</span>
+            <div class="wrd-nm">${item.n}</div>
+            ${!unlocked?`<span class="lock-tag">${item.xp} XP</span>`:''}
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`).join('');
+}
+async function equipItem(type,idx){
+  P.equipped[type]=idx;
+  await saveToCloud();
+  updateMainChar();
+  renderWardrobePanel();
+  showToast(`Equipped: ${WRD[type][idx].n}`);
+}
+function updateMainChar(){
+  const svg=document.getElementById('mainSVG');
+  if(!svg||!P) return;
+  const hc=HAIR_COLORS[P.hairColor||0];
+  const bc=BODY_COLORS[P.cls||0];
+  // hair color
+  svg.querySelectorAll('#ms-hair [fill]').forEach(el=>{
+    const f=el.getAttribute('fill');
+    if(f&&f!=='rgba(255,255,255,.2)'&&f!=='rgba(255,255,255,.22)'&&f!=='rgba(255,255,255,.15)') el.setAttribute('fill',hc);
+  });
+  // body color
+  svg.querySelectorAll('#ms-body rect[fill]').forEach(el=>{
+    const f=el.getAttribute('fill');
+    if(f&&!f.includes('rgba')) el.setAttribute('fill',bc);
+  });
+  svg.querySelectorAll('#ms-legs rect').forEach(el=>el.setAttribute('fill',bc));
+  svg.querySelectorAll('#ms-shoes ellipse,#ms-shoes rect').forEach(el=>el.setAttribute('fill',shadeColor(bc,-30)));
+  // accessories
+  const accEl=svg.getElementById('ms-acc'); accEl.innerHTML='';
+  const ai=P.equipped.acc;
+  if(ai===1) accEl.innerHTML=`<line x1="170" y1="150" x2="196" y2="110" stroke="${hc}" stroke-width="5" stroke-linecap="round"/><polygon points="196,94 200,107 212,107 202,115 206,128 196,120 186,128 190,115 180,107 192,107" fill="${'#f59e0b'}"/>`;
+  else if(ai===2) accEl.innerHTML=`<polygon points="66,88 52,55 80,76" fill="${hc}"/><polygon points="154,88 168,55 140,76" fill="${hc}"/><polygon points="67,86 56,62 76,77" fill="#fda4af" opacity=".8"/><polygon points="153,86 164,62 144,77" fill="#fda4af" opacity=".8"/>`;
+  else if(ai===3){ const cols=['#f472b6','#fb923c','#fbbf24','#4ade80','#60a5fa','#c084fc']; accEl.innerHTML=`<g>${[-40,-24,-8,8,24,38].map((x,i)=>`<circle cx="${110+x}" cy="${74+Math.abs(i-2.5)*2}" r="8" fill="${cols[i]}"/><circle cx="${110+x}" cy="${74+Math.abs(i-2.5)*2}" r="3.5" fill="white"/>`).join('')}</g>`; }
+  else if(ai===4) accEl.innerHTML=`<ellipse cx="42" cy="200" rx="34" ry="55" fill="rgba(255,255,255,.55)" transform="rotate(22 42 200)"/><ellipse cx="178" cy="200" rx="34" ry="55" fill="rgba(255,255,255,.55)" transform="rotate(-22 178 200)"/><ellipse cx="40" cy="198" rx="24" ry="42" fill="rgba(255,255,255,.75)" transform="rotate(22 40 198)"/><ellipse cx="180" cy="198" rx="24" ry="42" fill="rgba(255,255,255,.75)" transform="rotate(-22 180 198)"/>`;
+  else if(ai===5) accEl.innerHTML=`<g transform="translate(168,155)"><ellipse cx="0" cy="0" rx="20" ry="15" fill="#4ade80"/><polygon points="-2,-15 -7,-7 3,-7" fill="#22c55e"/><polygon points="8,-13 4,-5 13,-5" fill="#22c55e"/><circle cx="-6" cy="-4" r="3.5" fill="white"/><circle cx="-5.5" cy="-4" r="2" fill="#0f0020"/><path d="M-14,6 Q0,14 14,6" stroke="#16a34a" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+}
+
+// ══════════════════════════════════════════════════
+// LEADERBOARD
+// ══════════════════════════════════════════════════
+async function renderLeaderboard(){
+  const el=document.getElementById('lbGrid');
+  el.innerHTML=`<div class="loading"><div class="loading-dot"></div><div class="loading-dot"></div><div class="loading-dot"></div></div>`;
+  const keys=await sharedList('player:');
+  const players=[];
+  for(const k of keys){ const p=await sharedGet(k); if(p) players.push(p); }
+  players.sort((a,b)=>(b.xp||0)-(a.xp||0));
+  if(!players.length){ el.innerHTML='<div style="font-family:var(--font-ui);font-size:.52rem;letter-spacing:.12em;color:var(--muted);padding:20px;">No players yet. Share this game with friends!</div>'; return; }
+  const maxXP=Math.max(...players.map(p=>p.xp||0),1);
+  el.innerHTML=players.map((p,i)=>{
+    const isMe=p.name===P.name;
+    const rankColors=['#f59e0b','#94a3b8','#cd7c4a'];
+    const rankIcon=i===0?'👑':i===1?'🥈':i===2?'🥉':'';
+    return `<div class="lb-card${isMe?' lb-you':''}">
+      <div class="lb-rank">${i+1}</div>
+      <div class="lb-av">${CLASS_ICONS[p.cls]||'🔮'}</div>
+      <div class="lb-name">${rankIcon} ${p.name}${isMe?' ← you':''}</div>
+      <div class="lb-level">${CLASS_NAMES[p.cls]||'Hero'} · ${(p.donequests||[]).length} quests complete</div>
+      <div class="lb-xp">⭐ ${p.xp||0} XP</div>
+      <div class="lb-bar"><div class="lb-bar-fill" style="width:${(p.xp||0)/maxXP*100}%;background:${isMe?'linear-gradient(90deg,var(--violet),var(--pink))':'linear-gradient(90deg,rgba(139,92,246,.5),rgba(139,92,246,.3))'}"></div></div>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════════
+// SUDOKU
+// ══════════════════════════════════════════════════
+const SQ=[[5,3,0,0,7,0,0,0,0],[6,0,0,1,9,5,0,0,0],[0,9,8,0,0,0,0,6,0],[8,0,0,0,6,0,0,0,3],[4,0,0,8,0,3,0,0,1],[7,0,0,0,2,0,0,0,6],[0,6,0,0,0,0,2,8,0],[0,0,0,4,1,9,0,0,5],[0,0,0,0,8,0,0,7,9]];
+const SS=[[5,3,4,6,7,8,9,1,2],[6,7,2,1,9,5,3,4,8],[1,9,8,3,4,2,5,6,7],[8,5,9,7,6,1,4,2,3],[4,2,6,8,5,3,7,9,1],[7,1,3,9,2,4,8,5,6],[9,6,1,5,3,7,2,8,4],[2,8,7,4,1,9,6,3,5],[3,4,5,2,8,6,1,7,9]];
+let sudSt=null,selC=null;
+function initSud(){ sudSt=SQ.map(r=>r.map(v=>v===0?null:v)); selC=null; }
+function renderSud(){
+  if(!sudSt)initSud();
+  let g='';
+  for(let r=0;r<9;r++)for(let c=0;c<9;c++){
+    const gvn=SQ[r][c]!==0,v=sudSt[r][c];
+    const sel=selC&&selC[0]===r&&selC[1]===c;
+    const err=v&&!gvn&&v!==SS[r][c],ok=v&&!gvn&&v===SS[r][c];
+    g+=`<button class="sc${gvn?' gvn':''}${sel?' sel':''}${err?' err':''}${ok?' ok':''}" onclick="selSud(${r},${c})">${v||''}</button>`;
+  }
+  document.getElementById('sudG').innerHTML=g;
+  document.getElementById('sudNumpad').innerHTML=[1,2,3,4,5,6,7,8,9,0].map(n=>`<button class="nb" onclick="sudIn(${n})">${n===0?'✕':n}</button>`).join('');
+  const msgEl=document.getElementById('sudMsg');
+  if(P&&P.puzzleSolved){ msgEl.textContent='✦ SOLVED — +40 XP EARNED'; msgEl.style.color='rgba(45,212,191,.7)'; }
+}
+function selSud(r,c){ if(SQ[r][c]!==0)return; selC=[r,c]; renderSud(); }
+async function sudIn(n){
+  if(!selC)return; const[r,c]=selC; if(SQ[r][c]!==0)return;
+  sudSt[r][c]=n===0?null:n; renderSud();
+  if(sudSt.every((row,ri)=>row.every((v,ci)=>v===SS[ri][ci]))){
+    if(P&&!P.puzzleSolved){ P.puzzleSolved=true; P.xp+=40; await saveToCloud(); updateXP(); }
+    showModal('🧩','Logic Vault Cleared!','The ancient grid is solved. +40 XP added to your power. You\'re sharper than most who enter this vault.');
+    spawnParticles();
+  }
+}
+
+// ══════════════════════════════════════════════════
+// UI HELPERS
+// ══════════════════════════════════════════════════
+function showModal(icon,title,body,btnLabel='✦ Continue'){
+  document.getElementById('m-icon').textContent=icon;
+  document.getElementById('m-title').textContent=title;
+  document.getElementById('m-body').textContent=body;
+  document.getElementById('m-btn').textContent=btnLabel;
+  document.getElementById('modal').style.display='flex';
+}
+function closeModal(){ document.getElementById('modal').style.display='none'; }
+function showToast(msg){ const t=document.getElementById('toast'); document.getElementById('toast-m').textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2800); }
+function spawnParticles(){
+  const ch=['✦','·','✧','◆','*'];
+  for(let i=0;i<18;i++) setTimeout(()=>{
+    const p=document.createElement('div'); p.className='pt';
+    p.textContent=ch[Math.floor(Math.random()*ch.length)];
+    Object.assign(p.style,{left:(15+Math.random()*70)+'%',top:(20+Math.random()*50)+'%','--tx':((Math.random()-.5)*180)+'px','--ty':(-(50+Math.random()*120))+'px','--d':(.35+Math.random()*.55)+'s','--s':(.6+Math.random()*.9)+'rem',color:['#c4b5fd','#f472b6','#fbbf24','#2dd4bf','#fff'][Math.floor(Math.random()*5)]});
+    document.body.appendChild(p); setTimeout(()=>p.remove(),900);
+  },i*45);
+}
+
+// ══════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════
+if(window.storage){ loadTitlePlayers(); }
+// If returning player, go straight to game
+P=LS.get('player');
+if(P){ initGame(); } else { loadTitlePlayers(); }
+</script>
+</body>
+</html>
